@@ -97,6 +97,8 @@
       <div class="screen" id="sPause" hidden>
         <h2>Pausado</h2>
         <button id="bResume">CONTINUAR</button>
+        <button class="ghost" id="bRestart">REINICIAR PARTIDA</button>
+        <button class="ghost" id="bSound2">🔊 Som ligado</button>
         <button class="ghost" id="bQuit">SAIR</button>
       </div>
 
@@ -438,7 +440,9 @@
             adBreakDone: function () { if (granted) continueRun(); } });
         }
 
-        function soundLabel() { $("bSound").textContent = muted ? "🔇 Som desligado" : "🔊 Som ligado"; }
+        function soundLabel() { $("bSound").textContent = $("bSound2").textContent = muted ? "🔇 Som desligado" : "🔊 Som ligado"; }
+        $("bSound2").addEventListener("click", function () { muted = !muted; saveMute(); soundLabel(); cfgAds(); if (!muted) pop(2); });
+        $("bRestart").addEventListener("click", function () { if (score > best) { best = score; saveBest(); } start(); });
         $("bPlay").addEventListener("click", start);
         $("bSound").addEventListener("click", function () { muted = !muted; saveMute(); soundLabel(); cfgAds(); if (!muted) pop(2); });
         $("bPause").addEventListener("click", function () { if (state === "play") pause(); });

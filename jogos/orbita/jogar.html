@@ -274,14 +274,15 @@
           S.hop();
           for (var i = 0; i < 8; i++) burst(CX + Math.cos(G.ang) * playerR(), CY + Math.sin(G.ang) * playerR(), "#4df0ff", 1);
         }
-        canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); swap(); }, { passive: false });
+        if (window.PointerEvent) canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); swap(); }, { passive: false });
+        else { canvas.addEventListener("touchstart", function (e) { e.preventDefault(); swap(); }, { passive: false }); canvas.addEventListener("mousedown", function () { swap(); }); }
         window.addEventListener("keydown", function (e) {
           if (e.code === "Space" || e.code === "ArrowUp" || e.code === "ArrowDown" ||
               e.code === "ArrowLeft" || e.code === "ArrowRight" || e.code === "Enter") {
             e.preventDefault();
             if (G.state === "play") swap();
             else if (G.state === "start") startGame();
-            else if (G.state === "over") restart();
+            else if (G.state === "over" && !elOver.hidden && performance.now() - G.deadAt > 1100) restart();
             else if (G.state === "pause") resume();
           }
           if (e.code === "KeyP" && (G.state === "play" || G.state === "pause")) {
@@ -369,7 +370,7 @@
 
         function die() {
           if (G.dead) return;
-          G.dead = true; G.state = "over"; S.boom();
+          G.dead = true; G.state = "over"; G.deadAt = performance.now(); S.boom();
           G.shake = 18; G.flash = 1;
           var px = CX + Math.cos(G.ang) * playerR(), py = CY + Math.sin(G.ang) * playerR();
           burst(px, py, "#ff4de0", 36, 2.2); burst(px, py, "#ffcf4d", 20, 1.6);
@@ -385,7 +386,9 @@
           document.getElementById("stLevel").textContent = G.level;
           document.getElementById("continueBtn").hidden = G.continued;
           show(elHud, false);
+          var ab = document.getElementById("againBtn"), cb = document.getElementById("continueBtn"); ab.disabled = true; cb.disabled = true;
           setTimeout(function () { if (G.state === "over") show(elOver, true); }, 650);
+          setTimeout(function () { ab.disabled = false; cb.disabled = false; }, 1100); // evita reinício acidental por toques repetidos
         }
 
         function doContinue() {

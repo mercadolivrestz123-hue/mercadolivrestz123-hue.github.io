@@ -67,8 +67,8 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 
 <div class="x-screen x-hidden" id="game">
   <div class="x-bar">
-    <button class="x-small" id="home" aria-label="Menu">☰ Menu</button>
-    <span class="x-lvl" id="lvl">Fase 1</span>
+    <button class="x-small" id="home" aria-label="Pausar e abrir o menu">❚❚ Pausa</button>
+    <span class="x-lvl"><span id="lvl">Fase 1</span> · <span id="moves">0 jogadas</span></span>
     <button class="x-small" id="snd2" aria-label="Som">🔊</button>
   </div>
   <div class="x-board" id="board"></div>
@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
     ["#a4e33a","#5a8a0c"],["#f2f2f2","#9a9aa8"],["#8a5a3b","#4a2a15"],["#4a4fd9","#20237a"]
   ];
   var $ = function (id) { return document.getElementById(id); };
-  var level = 1, tubes = [], initial = [], hist = [], undos = 3, extraUsed = false, sel = -1, busy = false, muted = false;
+  var level = 1, tubes = [], initial = [], hist = [], undos = 3, extraUsed = false, sel = -1, busy = false, muted = false, moves = 0, inProgress = false;
 
   try { level = parseInt(localStorage.getItem("ordena_lvl"), 10) || 1; muted = localStorage.getItem("ordena_mute") === "1"; } catch (e) {}
   function save() { try { localStorage.setItem("ordena_lvl", level); localStorage.setItem("ordena_mute", muted ? "1" : "0"); } catch (e) {} }
@@ -190,6 +190,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
       board.appendChild(tb);
     });
     $("lvl").textContent = "Fase " + level;
+    $("moves").textContent = moves + (moves === 1 ? " jogada" : " jogadas");
     $("undo").textContent = "↶ Desfazer (" + undos + ")";
     $("undo").disabled = !undos || !hist.length;
     $("extra").disabled = extraUsed;
@@ -205,7 +206,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
     var from = tubes[sel], to = tubes[i], ball = from[from.length - 1];
     if (to.length < CAP && (!to.length || to[to.length - 1] === ball)) {
       hist.push(clone(tubes));
-      to.push(from.pop()); sel = -1;
+      to.push(from.pop()); sel = -1; moves++;
       var full = to.length === CAP && to.every(function (c) { return c === ball; });
       full ? sfx.full() : sfx.drop();
       render(i);
@@ -220,7 +221,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 
   function startLevel(fresh) {
     if (fresh) initial = generate(level);
-    tubes = clone(initial); hist = []; undos = 3; extraUsed = false; sel = -1; busy = false;
+    tubes = clone(initial); hist = []; undos = 3; extraUsed = false; sel = -1; busy = false; moves = 0; inProgress = true;
     render();
   }
 
@@ -228,7 +229,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 
   $("undo").onclick = function () {
     if (!undos || !hist.length || busy) return;
-    tubes = hist.pop(); undos--; sel = -1; sfx.drop(); render();
+    tubes = hist.pop(); undos--; sel = -1; moves++; sfx.drop(); render();
   };
   $("restart").onclick = function () { if (busy) return; startLevel(false); sfx.lift(); };
   $("extra").onclick = function () {
@@ -266,7 +267,8 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 
   function win() {
     sfx.win(); confetti();
-    $("winSub").textContent = "Você completou a fase " + level + "!";
+    $("winSub").textContent = "Você completou a fase " + level + " em " + moves + (moves === 1 ? " jogada!" : " jogadas!");
+    inProgress = false;
     level++; save();
     $("win").classList.remove("x-hidden");
   }
@@ -282,14 +284,15 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
   };
 
   function showStart() {
-    $("startLvl").textContent = "Fase " + level;
+    $("startLvl").textContent = inProgress ? "Fase " + level + " em andamento (pausada)" : "Fase " + level;
+    $("play").textContent = inProgress ? "CONTINUAR" : "JOGAR";
     $("game").classList.add("x-hidden"); $("win").classList.add("x-hidden");
     $("start").classList.remove("x-hidden");
   }
   $("play").onclick = function () {
     sfx.lift();
     $("start").classList.add("x-hidden"); $("game").classList.remove("x-hidden");
-    startLevel(true);
+    if (inProgress) render(); else startLevel(true);
   };
   $("home").onclick = showStart;
 

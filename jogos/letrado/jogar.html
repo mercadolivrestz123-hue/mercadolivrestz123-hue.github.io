@@ -118,7 +118,7 @@ header .grp{display:flex;gap:6px;align-items:center}
 
   <section class="screen" id="game">
     <header>
-      <button class="ib" id="homeBtn" aria-label="Início">⌂</button>
+      <button class="ib" id="homeBtn" aria-label="Pausar e voltar ao início">❚❚</button>
       <h1>LETRADO</h1>
       <div class="grp">
         <button class="ib" id="hintBtn" aria-label="Dica">💡 DICA</button>
@@ -256,8 +256,8 @@ function soundUI(){$("soundBtn1").textContent=st.muted?"🔇 Som desligado":"�
 function toggleSound(){st.muted=!st.muted;save();soundUI();cfgAds();if(!st.muted)tone(660,.1,"sine",.06);}
 $("soundBtn1").addEventListener("click",toggleSound);$("soundBtn2").addEventListener("click",toggleSound);
 function show(id){["start","game"].forEach(function(s){$(s).classList.toggle("on",s===id);});}
-$("playBtn").addEventListener("click",function(){show("game");if(!ans||over)newRound();tone(523,.08,"triangle",.05);});
-$("homeBtn").addEventListener("click",function(){fillStats("s");show("start");});
+$("playBtn").addEventListener("click",function(){this.textContent="JOGAR";show("game");if(!ans||over)newRound();tone(523,.08,"triangle",.05);});
+$("homeBtn").addEventListener("click",function(){if(busy)return;fillStats("s");$("playBtn").textContent=(ans&&!over)?"CONTINUAR":"JOGAR";show("start");});
 document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:false});
 fillStats("s");soundUI();
 })();
