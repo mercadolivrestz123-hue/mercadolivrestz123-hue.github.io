@@ -3,7 +3,7 @@
   <head><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2642976135678950" crossorigin="anonymous"></script><link rel="canonical" href="https://mercadolivrestz123-hue.github.io/jogos/blocos/">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
-    <title>BLOCOS — Órbita Jogos</title>
+    <title>Jogar Blocos – Órbita Jogos</title>
     <!--
       AdSense / Ad Placement API — DESATIVADO.
       Para ativar: remova os comentários da tag <script> abaixo e substitua
@@ -69,7 +69,9 @@
       small.c { color: #5c6690; font-size: 11px; letter-spacing: 1px; }
       #conf { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
     </style>
-  </head>
+  
+<!--kit--><link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/kit.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><!--/kit-->
+</head>
   <body>
     <div id="wrap">
       <div id="hud">
@@ -99,7 +101,7 @@
       <h2>FIM DE JOGO</h2>
       <div class="scoreBig" id="oScore">0</div>
       <div class="rec" id="oRec">RECORDE: 0</div>
-      <button class="btn gold hide" id="bCont">CONTINUAR (assistir anúncio)</button>
+      <button class="btn gold hide" id="bCont">CONTINUAR (1 vez por partida)</button>
       <button class="btn" id="bAgain">JOGAR DE NOVO</button>
       <small class="c">© 2026 Órbita Jogos</small>
     </div>
@@ -504,5 +506,9 @@
         requestAnimationFrame(step);
       })();
     </script>
-  </body>
+  
+<!--kit--><script>window.KIT={id:"blocos",name:"Blocos",color:"#4fa8ff",start:"#scStart",play:"#bPlay",title:"h1",sound:"#bSound",pause:"#scPause",pauseRef:"#bQuit",
+  over:"#scOver",screens:["#scStart","#scPause","#scOver"],scores:["#hScore"],bestKey:/^blocos_best$/,rippleOn:"#cv",rippleWhen:"#hud",
+  tut:[["✋","Arraste uma das três peças de baixo até o tabuleiro."],["✨","Complete uma linha ou coluna inteira para limpar e pontuar."],["🧠","Sem tempo: o jogo acaba quando nenhuma peça cabe. Planeje!"]]};</script><script src="../../assets/kit.js"></script><!--/kit-->
+</body>
 </html>

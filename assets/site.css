@@ -1,4 +1,6 @@
 /* Órbita Jogos — shared stylesheet */
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Unbounded";src:url(fonts/unbounded.woff2) format("woff2");font-weight:700 800;font-display:swap}
 :root{
   --bg:#080a18;--bg2:#0d1024;--surface:#131733;--surface2:#1a1f42;--line:#272d5c;--line2:#363e7a;
   --text:#eef0ff;--muted:#aab2da;--dim:#8d96c4;
@@ -300,3 +302,23 @@ kbd{display:inline-block;font:600 13px/1.4 var(--font);background:var(--bg2);bor
 .toc ol{margin:0;padding-left:1.2em}
 @media (max-width:600px){.facts dl{grid-template-columns:1fr;gap:2px 0}.facts dt{margin-top:8px}.ctrl{grid-template-columns:1fr}}
 .prose .cat-links{padding-left:0}.prose .cat-links li{margin:0}
+
+/* ---------- Galeria de capturas ---------- */
+.shots .shots-note{color:var(--muted);font-size:14px;margin:-4px 0 12px}
+.shots-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shots figure{margin:0}
+.shots figure a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);transition:transform .15s ease,border-color .15s ease}
+.shots figure a:hover,.shots figure a:focus-visible{transform:translateY(-2px);border-color:var(--c)}
+.shots img{width:100%;height:auto;aspect-ratio:auto}
+.shots figcaption{font-size:12.5px;line-height:1.4;color:var(--dim);margin-top:6px}
+.shots.land .shots-row{grid-template-columns:repeat(3,1fr)}
+@media (max-width:700px){.shots-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.shots.land .shots-row{grid-auto-columns:82%}.shots figure{scroll-snap-align:start}}
+/* ---------- Player: capa clicável (o jogo só carrega ao tocar) ---------- */
+.facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#04050d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:inherit}
+.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(1.1)}
+.facade::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(4,5,13,.15),rgba(4,5,13,.75))}
+.facade-cta,.facade-sub{position:relative;z-index:1}
+.facade-cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#121427;font-weight:800;font-size:clamp(18px,3.4vw,24px);padding:16px 30px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(255,216,79,.7);transition:transform .15s ease}
+.facade-cta svg{width:22px;height:22px}
+.facade:hover .facade-cta,.facade:focus-visible .facade-cta{transform:scale(1.06)}
+.facade-sub{font-size:14px;color:#dfe3ff;text-shadow:0 1px 4px #000}

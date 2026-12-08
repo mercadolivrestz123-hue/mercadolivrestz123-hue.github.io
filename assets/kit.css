@@ -1,0 +1,48 @@
+/* Órbita Jogos — camada visual comum dos jogos (fontes, toque, transições, efeitos) */
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Unbounded";src:url(fonts/unbounded.woff2) format("woff2");font-weight:700 800;font-display:swap}
+/* fontes antigas dos jogos apontam para as fontes da marca (sem pedidos ao Google Fonts) */
+@font-face{font-family:"Geist";src:url(fonts/inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(fonts/inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Bungee";src:url(fonts/unbounded.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--kit-c:#4fe3ff;--kit-bg:#080a18}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;animation:kitFade .45s ease both}
+canvas{touch-action:none}
+button{font-family:"Inter",system-ui,sans-serif!important;touch-action:manipulation;transition:transform .12s ease,filter .15s ease,box-shadow .15s ease}
+button:active{transform:scale(.95)}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd84f!important;outline-offset:3px}
+.kit-title{font-family:"Unbounded","Inter",sans-serif!important;font-weight:800!important;letter-spacing:.02em!important}
+@keyframes kitFade{from{opacity:0}to{opacity:1}}
+@keyframes kitIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.kit-in{animation:kitIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kitBump{0%{transform:scale(1)}35%{transform:scale(1.28)}100%{transform:scale(1)}}
+.kit-bump{animation:kitBump .32s ease-out;display:inline-block}
+@keyframes kitShake{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.kit-shake{animation:kitShake .38s linear}
+#kit-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+.kit-brand{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 10px;font:800 11px/1 "Unbounded","Inter",sans-serif;letter-spacing:.14em;color:#eef0ff;opacity:.9;text-transform:uppercase}
+.kit-brand svg{width:22px;height:22px}
+.kit-brand span{color:#ff5fdc}
+.kit-help{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;opacity:.85;font:600 13px/1 "Inter",sans-serif!important;text-decoration:underline;text-underline-offset:3px;padding:10px 12px!important;margin-top:2px!important;cursor:pointer;min-height:40px;width:auto!important}
+.kit-toast{position:fixed;left:50%;top:18%;transform:translate(-50%,0);z-index:9999;pointer-events:none;font:800 clamp(18px,5vw,28px)/1.1 "Unbounded","Inter",sans-serif;color:#ffd84f;text-shadow:0 2px 0 #7a4a00,0 0 18px rgba(255,216,79,.6);animation:kitToast 1.8s ease both;white-space:nowrap}
+@keyframes kitToast{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+.kit-tut{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,6,16,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kit-card{width:min(380px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#171c40,#0f1330);border:1px solid #363e7a;border-radius:20px;padding:22px 20px 18px;color:#eef0ff;box-shadow:0 24px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(79,227,255,.08) inset;animation:kitIn .35s cubic-bezier(.2,.8,.2,1) both;text-align:left}
+.kit-card h2{margin:0 0 4px;font:800 20px/1.2 "Unbounded","Inter",sans-serif;color:#fff}
+.kit-card .kit-sub{margin:0 0 14px;font-size:13px;color:#aab2da}
+.kit-card ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.kit-card li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+.kit-card li b.n{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--kit-c) 22%,transparent);border:1px solid color-mix(in srgb,var(--kit-c) 55%,transparent)}
+.kit-card .kit-go{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:800 15px/1 "Inter",sans-serif;letter-spacing:.06em;color:#0b0d1e;background:linear-gradient(180deg,#ffe58a,#ffc93c);box-shadow:0 6px 0 #b8860b,0 10px 24px -8px rgba(255,201,60,.6);cursor:pointer}
+.kit-card .kit-go:active{transform:translateY(3px);box-shadow:0 3px 0 #b8860b}
+.kit-card .kit-skip{display:block;margin:10px auto 0;background:none;border:0;color:#aab2da;font:600 12px/1 "Inter",sans-serif;padding:8px;cursor:pointer;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*,.kit-in,.kit-bump,.kit-shake,.kit-toast{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.kit-rot{position:fixed;inset:0;z-index:10001;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:rgba(8,10,24,.94);color:#eef0ff;font-size:15px;line-height:1.5}
+.kit-rot.on{display:flex}
+.kit-rot b{font:800 20px/1.3 "Unbounded","Inter",sans-serif}
+.kit-rot button{border:1px solid #363e7a;background:#131733;color:#eef0ff;border-radius:12px;padding:12px 18px;font:700 14px/1 "Inter",sans-serif;cursor:pointer}
+.kit-phone{width:46px;height:78px;border:4px solid #4fe3ff;border-radius:10px;position:relative;animation:kitRot 2.2s ease-in-out infinite}
+.kit-phone::after{content:"";position:absolute;left:50%;bottom:5px;width:10px;height:3px;margin-left:-5px;border-radius:2px;background:#4fe3ff}
+@keyframes kitRot{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}

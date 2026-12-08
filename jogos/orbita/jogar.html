@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#05060f" />
-    <title>ÓRBITA — jogo H5</title>
+    <title>Jogar Órbita – Órbita Jogos</title>
     <!--
       ANÚNCIOS (Google AdSense para Jogos H5)
       Para ativar: remova o comentário da tag abaixo e troque ca-pub-2642976135678950
@@ -99,7 +99,9 @@
       @keyframes banner { 0% { opacity: 0; transform: scale(0.7); } 18% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1.1); } }
       @media (prefers-reduced-motion: reduce) { .record, #banner.show { animation: none; opacity: 1; } }
     </style>
-  </head>
+  
+<!--kit--><link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/kit.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><!--/kit-->
+</head>
   <body>
     <div id="wrap">
       <canvas id="game"></canvas>
@@ -121,7 +123,7 @@
         <div class="big" id="bestStart">0</div>
         <button class="btn" id="playBtn" type="button">Jogar</button>
         <button class="btn btn--mini" id="soundBtn" type="button">SOM: LIGADO</button>
-        <div class="copy">© 2026 Órbita</div>
+        <div class="copy">© 2026 Órbita Jogos</div>
       </div>
 
       <div class="screen" id="pauseScreen" hidden>
@@ -142,9 +144,9 @@
           <div>Quases<b id="stNear">0</b></div>
           <div>Nível<b id="stLevel">1</b></div>
         </div>
-        <button class="btn btn--ghost" id="continueBtn" type="button">Continuar (assistir anúncio)</button>
+        <button class="btn btn--ghost" id="continueBtn" type="button">Continuar (1 vez por partida)</button>
         <button class="btn" id="againBtn" type="button">Jogar de novo</button>
-        <div class="copy">© 2026 Órbita</div>
+        <div class="copy">© 2026 Órbita Jogos</div>
       </div>
     </div>
 
@@ -687,5 +689,9 @@
         requestAnimationFrame(loop);
       })();
     </script>
-  </body>
+  
+<!--kit--><script>window.KIT={id:"orbita",name:"Órbita",color:"#4fe3ff",start:"#startScreen",play:"#playBtn",title:"h1",sound:"#soundBtn",pause:"#pauseScreen",pauseRef:"#quitBtn",
+  over:"#overScreen",screens:["#startScreen","#pauseScreen","#overScreen"],scores:["#score"],bestKey:/^orbita\.best$/,rippleWhen:"#hud",shakeEl:"#game",
+  tut:[["👆","Um toque (ou espaço) troca o cometa de órbita."],["⭐","Pegue estrelas seguidas para subir o combo até x4."],["☄️","Desvie dos asteroides. Passar raspando vale QUASE! e ponto extra."]]};</script><script src="../../assets/kit.js"></script><!--/kit-->
+</body>
 </html>

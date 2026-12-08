@@ -4,10 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 <meta name="theme-color" content="#0d1416" />
-<title>LETRADO · Adivinhe a palavra</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" />
+<title>Jogar Letrado – Órbita Jogos</title>
 <!--
   Para ativar os anúncios do Google AdSense (Ad Placement API):
   1. Remova os comentários da tag abaixo.
@@ -93,6 +90,7 @@ header .grp{display:flex;gap:6px;align-items:center}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.tile.flip,.tile.win,.row.shake,.cf{animation-duration:.01s}}
 </style>
+<!--kit--><link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/kit.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><!--/kit-->
 </head>
 <body>
 <div class="app">
@@ -262,5 +260,8 @@ document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:f
 fillStats("s");soundUI();
 })();
 </script>
+<!--kit--><script>window.KIT={id:"letrado",name:"Letrado",color:"#16a085",start:"#start",play:"#playBtn",sound:"#soundBtn1",pauseHasSound:true,noBrand:false,
+  over:"#end",screens:["#start","#game","#end"],noOverShake:true,ripple:false,bestKey:/^letrado_stats$/,bestVal:function(v){try{return JSON.parse(v).best||0}catch(e){return 0}},noMKey:true,
+  tut:[["⌨️","Digite uma palavra de 5 letras e confirme com ENTER."],["🟩","Verde: letra certa no lugar certo. 🟨 Amarelo: existe, em outro lugar."],["💡","Cinza: não existe. Use a DICA se travar (1 por rodada)."]]};</script><script src="../../assets/kit.js"></script><!--/kit-->
 </body>
 </html>
